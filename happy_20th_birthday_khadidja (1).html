@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff5f7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Happy 20th Birthday, My Candy ✨ Khadidja</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, and Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Canvas Confetti for Celebration Bursts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#fff5f7',
+            petal: '#ffe4ec',
+            roseSoft: '#f4a9be',
+            roseDeep: '#c95d7e',
+            champagne: '#fdf6ec',
+            gold: '#d4af37',
+            goldSoft: '#e8c872',
+            velvetRose: '#2b1322',
+            plumText: '#3b1d2e',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Feminine Dreamy Rose-Gold & Champagne Aesthetic */
+    :root {
+      --bg-gradient: radial-gradient(circle at 50% 0%, #fff0f5 0%, #fce4ec 40%, #f8bbd0 85%, #f3a6c0 100%);
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --border-gold: rgba(212, 175, 55, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: linear-gradient(165deg, #fff7f9 0%, #fde8ef 35%, #f9d5e2 70%, #f4c2d4 100%);
+      color: #3b1d2e;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+      -webkit-tap-highlight-color: transparent;
+      transition: background 1.5s ease;
+    }
+
+    /* Instant Android Touch Response & Zero Blue Tap Highlight */
+    button, [role="button"], .polaroid, #birthdayCakeSvg, input {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    /* Warm Golden Candle-Blow State */
+    body.golden-celebration {
+      background: linear-gradient(165deg, #fff9f0 0%, #ffebd6 35%, #fbd3e0 75%, #f5b8cd 100%);
+    }
+
+    /* Responsive Fluid Display Title for 360px-412px Android Screens */
+    .hero-title {
+      font-size: clamp(2.15rem, 8.8vw, 3.75rem);
+      line-height: 1.15;
+    }
+
+    /* Glass & Silk Cards */
+    .silk-card {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow: 0 18px 45px rgba(186, 85, 118, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Rose Gold Shimmer Text */
+    .text-rose-gold {
+      background: linear-gradient(135deg, #9e3356 0%, #c95d7e 40%, #b8860b 80%, #9e3356 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Feminine Luxury Button */
+    .btn-candy {
+      background: linear-gradient(135deg, #e06d90 0%, #c95d7e 50%, #d4af37 100%);
+      color: #ffffff;
+      font-weight: 500;
+      min-height: 48px;
+      box-shadow: 0 10px 25px rgba(201, 93, 126, 0.35);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-candy:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(201, 93, 126, 0.48);
+    }
+    .btn-candy:active {
+      transform: scale(0.98);
+    }
+
+    /* Floating Petals & Sparkles Canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 28px 12px;
+      border-radius: 16px;
+      box-shadow: 0 16px 35px rgba(138, 56, 84, 0.16), 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid img {
+      image-orientation: from-image;
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) !important;
+      box-shadow: 0 24px 48px rgba(186, 85, 118, 0.24);
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.96; }
+      30% { transform: scale(1.07, 0.95) rotate(2deg); opacity: 1; }
+      60% { transform: scale(0.95, 1.05) rotate(-2deg); opacity: 0.92; }
+    }
+    .flame {
+      transform-origin: center bottom;
+      animation: flicker 1.5s infinite ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .flame.extinguished {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+      pointer-events: none;
+    }
+
+    /* Smoke Wisp */
+    @keyframes riseSmoke {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      30% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-42px) translateX(8px) scale(1.5); }
+    }
+    .smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke.active {
+      animation: riseSmoke 2.3s ease-out forwards;
+    }
+
+    /* Wax-Sealed Envelope */
+    .envelope-wrapper {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .wax-seal {
+      transition: transform 0.5s ease, opacity 0.4s ease;
+      box-shadow: 0 8px 20px rgba(158, 51, 86, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.5);
+    }
+    .envelope-open .wax-seal {
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+    }
+    .letter-sheet {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease 0.2s, margin 0.6s ease;
+    }
+    .envelope-open .letter-sheet {
+      max-height: 1600px;
+      opacity: 1;
+      margin-top: 1.5rem;
+    }
+
+    /* Gentle Card Pop Animation */
+    @keyframes softPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in {
+      animation: softPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Heartbeat Pulse */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.18); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+    }
+    .heart-beat {
+      display: inline-block;
+      animation: heartbeat 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-roseSoft/40 selection:text-plumText">
+
+  <!-- Ambient Floating Rose Petals & Golden Sparkles -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- Floating Top Glass Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-3 pt-2.5 pb-2 sm:px-6" style="padding-top: max(0.65rem, env(safe-area-inset-top));">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 silk-card rounded-full px-3.5 py-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="text-roseDeep heart-beat shrink-0">♥</span>
+        <span class="font-serif italic font-semibold text-plumText text-sm sm:text-lg truncate">
+          My Candy · Khadidja & Adam
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Cute Music Box Toggle (48px Thumb-Friendly Touch Target) -->
+        <button id="musicToggle" aria-label="Toggle Cute Birthday Music Box"
+          class="flex items-center justify-center gap-1.5 min-h-[40px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white/90 border border-roseSoft/50 text-roseDeep active:scale-95 hover:bg-roseDeep hover:text-white transition-all shadow-sm">
+          <span id="musicIcon">🎵</span>
+          <span id="musicLabel">Music Box</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Story Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 pt-24 pb-24 sm:px-6 space-y-12 sm:space-y-20">
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO SECTION & MIDNIGHT CELEBRATION                              -->
+    <!-- =================================================================== -->
+    <section class="text-center space-y-5 pt-1">
+      <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full silk-card text-[11px] sm:text-xs uppercase tracking-[0.16em] text-roseDeep font-medium">
+        <span>✨ December 9</span>
+        <span>•</span>
+        <span>Chapter Twenty</span>
+        <span>•</span>
+        <span>My Candy ✨</span>
+      </div>
+
+      <h1 class="font-display hero-title font-bold text-rose-gold px-1">
+        Happy 20th Birthday,<br />
+        <span class="font-serif italic font-semibold">My Sweet Khadidja</span>
+      </h1>
+
+      <p class="text-sm sm:text-base text-plumText/85 max-w-lg mx-auto leading-relaxed px-1">
+        Every time you call me <span class="font-semibold text-roseDeep">“Baby”</span>, my whole world lights up. Tonight you turn twenty—and I made this little corner of the internet just for you, from your <span class="font-semibold text-roseDeep">Adam</span>.
+      </p>
+
+      <!-- Birthday Midnight Countdown / Celebration Box -->
+      <div class="silk-card rounded-3xl p-5 sm:p-8 max-w-xl mx-auto relative overflow-hidden">
+        <div id="countdownState">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-roseDeep font-semibold mb-4">
+            ✨ Counting Down to Your 20th Midnight ✨
+          </p>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xs mx-auto mb-6">
+            <div class="bg-white/90 border border-roseSoft/40 rounded-2xl py-3 px-1.5 shadow-sm">
+              <div id="bdayHours" class="font-display text-2xl sm:text-4xl text-roseDeep font-bold">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-plumText/60 mt-1">Hours</div>
+            </div>
+            <div class="bg-white/90 border border-roseSoft/40 rounded-2xl py-3 px-1.5 shadow-sm">
+              <div id="bdayMinutes" class="font-display text-2xl sm:text-4xl text-roseDeep font-bold">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-plumText/60 mt-1">Minutes</div>
+            </div>
+            <div class="bg-white/90 border border-roseSoft/40 rounded-2xl py-3 px-1.5 shadow-sm">
+              <div id="bdaySeconds" class="font-display text-2xl sm:text-4xl text-gold font-bold">00</div>
+              <div class="text-[10px] uppercase tracking-widest text-plumText/60 mt-1">Seconds</div>
+            </div>
+          </div>
+
+          <button id="revealSurpriseBtn" class="btn-candy w-full sm:w-auto px-6 py-3.5 rounded-full text-sm sm:text-base tracking-wide inline-flex items-center justify-center gap-2">
+            <span>🎀 Tap to Open Your 20th Birthday Magic</span>
+          </button>
+          <p class="text-[11px] text-plumText/60 mt-2.5">🔊 Turn up your phone volume for cute music-box chimes</p>
+        </div>
+
+        <!-- Celebration State (Unlocks at Midnight or on Click) -->
+        <div id="celebrationBanner" class="hidden space-y-4">
+          <div class="text-4xl">🎂🥂💖✨</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-roseDeep">
+            Happy 20th Birthday, My Candy!
+          </h2>
+          <p class="text-sm text-plumText/85 leading-relaxed max-w-md mx-auto">
+            Twenty years of your beauty, your pure heart, and your smile. May this decade bring you everything you dream of—with me right beside you forever.
+          </p>
+          <button id="sparkleBurstBtn" class="min-h-[48px] px-6 py-3 rounded-full text-xs uppercase tracking-widest bg-white border border-roseDeep/30 text-roseDeep active:scale-95 hover:bg-roseDeep hover:text-white transition shadow-sm">
+            ✨ Shower Her With Sparkles
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. SINCE JANUARY 1ST, 2025 AT MIDNIGHT — "THE SPARKLE OF LOVE"      -->
+    <!-- =================================================================== -->
+    <section class="silk-card rounded-3xl p-5 sm:p-8 text-center space-y-5">
+      <div class="space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">Our Beginning</span>
+        <h2 class="font-serif italic text-2xl sm:text-4xl font-semibold text-plumText">
+          January 1st, 2025 · 00:00 Midnight
+        </h2>
+        <p class="text-xs sm:text-sm text-plumText/75 max-w-md mx-auto">
+          The exact second the fireworks lit the sky and the sparkle of love exploded between <span class="font-semibold text-roseDeep">My Candy & My Candy</span>:
+        </p>
+      </div>
+
+      <!-- Live Ticking Love Counter (2x2 on narrow Android < 380px, 4-col on standard phones) -->
+      <div class="grid grid-cols-2 min-[370px]:grid-cols-4 gap-2 sm:gap-4 max-w-lg mx-auto">
+        <div class="bg-white/85 border border-gold/30 rounded-2xl py-3 px-1 shadow-sm">
+          <div id="loveDays" class="font-display text-2xl sm:text-3xl font-bold text-roseDeep">000</div>
+          <div class="text-[10px] uppercase tracking-wider text-plumText/60 mt-1">Days</div>
+        </div>
+        <div class="bg-white/85 border border-gold/30 rounded-2xl py-3 px-1 shadow-sm">
+          <div id="loveHours" class="font-display text-2xl sm:text-3xl font-bold text-roseDeep">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-plumText/60 mt-1">Hours</div>
+        </div>
+        <div class="bg-white/85 border border-gold/30 rounded-2xl py-3 px-1 shadow-sm">
+          <div id="loveMinutes" class="font-display text-2xl sm:text-3xl font-bold text-roseDeep">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-plumText/60 mt-1">Mins</div>
+        </div>
+        <div class="bg-white/85 border border-gold/30 rounded-2xl py-3 px-1 shadow-sm">
+          <div id="loveSeconds" class="font-display text-2xl sm:text-3xl font-bold text-gold">00</div>
+          <div class="text-[10px] uppercase tracking-wider text-plumText/60 mt-1">Secs</div>
+        </div>
+      </div>
+
+      <p class="font-serif italic text-lg text-roseDeep">
+        “And every single second since has been my favorite.”
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. OUR POLAROID SCRAPBOOK (3 PHOTOS READY FOR GITHUB)               -->
+    <!-- =================================================================== -->
+    <section class="space-y-6">
+      <div class="text-center space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">Captured Moments</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-plumText">Our Polaroid Scrapbook</h2>
+        <p class="text-xs sm:text-sm text-plumText/75">
+          From the very first time I saw you, to every sweet moment together
+        </p>
+      </div>
+
+      <!-- 3 Polaroid Cards Grid (Clean Single Column on Android Mobile) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 items-start max-w-sm sm:max-w-none mx-auto">
+        
+        <!-- Photo 1: First Time I Saw You (Traditional Kabyle/Algerian Dress) -->
+        <div class="polaroid -rotate-1">
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-petal flex items-center justify-center">
+            <img id="imgFirstSight" src="first-sight.jpg" alt="The first time Adam saw Khadidja"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="handleImgFallback(this, 'The First Time I Saw You')" />
+          </div>
+          <div class="pt-3 text-center space-y-0.5">
+            <p class="font-serif italic text-xl font-semibold text-plumText">The First Time I Saw You</p>
+            <p class="text-[11px] text-roseDeep tracking-wide">When you stole my breath away ✨</p>
+          </div>
+        </div>
+
+        <!-- Photo 2: Sweet Couple Selfie 1 (Automatically rotated upright) -->
+        <div class="polaroid sm:translate-y-3 rotate-1">
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-petal flex items-center justify-center">
+            <img id="imgUs1" src="us-1.jpg" alt="Khadidja and Adam together"
+              class="w-full h-full object-cover transition-transform duration-500"
+              style="transform: rotate(90deg) scale(1.32);"
+              onerror="handleImgFallback(this, 'My Candy Forever')" />
+          </div>
+          <div class="pt-3 text-center space-y-0.5">
+            <p class="font-serif italic text-xl font-semibold text-plumText">My Candy & My Candy</p>
+            <p class="text-[11px] text-roseDeep tracking-wide">Two hearts, one soul ♥</p>
+          </div>
+        </div>
+
+        <!-- Photo 3: Sweet Car Kiss Selfie -->
+        <div class="polaroid -rotate-1">
+          <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-petal flex items-center justify-center">
+            <img id="imgUs2" src="us-2.jpg" alt="Adam kissing Khadidja's cheek"
+              class="w-full h-full object-cover transition-transform duration-500"
+              onerror="handleImgFallback(this, 'Every Ride With You')" />
+          </div>
+          <div class="pt-3 text-center space-y-0.5">
+            <p class="font-serif italic text-xl font-semibold text-plumText">Every Ride With You</p>
+            <p class="text-[11px] text-roseDeep tracking-wide">My favorite place is right next to you</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE 20TH BIRTHDAY CAKE & CANDLE BLOW                     -->
+    <!-- =================================================================== -->
+    <section class="silk-card rounded-3xl p-6 sm:p-10 text-center space-y-5">
+      <div class="space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">Make a Wish, My Love</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-plumText">Your 20th Birthday Cake</h2>
+      </div>
+
+      <!-- Blush & Rose-Gold Tiered Cake SVG -->
+      <div class="relative max-w-xs mx-auto pt-3 pb-1 select-none">
+        <div id="candleHalo" class="absolute top-2 left-1/2 -translate-x-1/2 w-44 h-28 rounded-full bg-amber-300/35 blur-2xl transition-opacity duration-1000"></div>
+
+        <svg id="birthdayCakeSvg" viewBox="0 0 320 260" class="w-full h-auto drop-shadow-xl cursor-pointer" role="img" aria-label="20th Birthday Cake for Khadidja">
+          <defs>
+            <linearGradient id="pinkTier1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f48fb1"/>
+              <stop offset="50%" stop-color="#f8bbd0"/>
+              <stop offset="100%" stop-color="#ec6f98"/>
+            </linearGradient>
+            <linearGradient id="pinkTier2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#f06292"/>
+              <stop offset="50%" stop-color="#f48fb1"/>
+              <stop offset="100%" stop-color="#e05282"/>
+            </linearGradient>
+            <linearGradient id="creamFrosting" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#fff0f5"/>
+            </linearGradient>
+            <linearGradient id="goldStand" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c59b27"/>
+              <stop offset="50%" stop-color="#f5e092"/>
+              <stop offset="100%" stop-color="#c59b27"/>
+            </linearGradient>
+            <radialGradient id="flameGlow" cx="50%" cy="70%" r="55%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="40%" stop-color="#ffe566"/>
+              <stop offset="80%" stop-color="#ff8c24"/>
+              <stop offset="100%" stop-color="#ff4d00" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Gold Cake Stand -->
+          <ellipse cx="160" cy="238" rx="125" ry="12" fill="url(#goldStand)"/>
+          <rect x="148" y="218" width="24" height="20" rx="4" fill="#d4af37"/>
+          <ellipse cx="160" cy="218" rx="115" ry="10" fill="url(#goldStand)"/>
+
+          <!-- Bottom Tier -->
+          <rect x="65" y="155" width="190" height="62" rx="14" fill="url(#pinkTier1)"/>
+          <path d="M65 165 Q65 155 79 155 L241 155 Q255 155 255 165 L255 176 Q246 188 237 176 Q228 166 219 178 Q210 190 201 177 Q192 165 183 180 Q174 192 165 177 Q156 164 147 179 Q138 192 129 177 Q120 165 111 178 Q102 190 93 176 Q84 166 75 177 Q68 184 65 175 Z" fill="url(#creamFrosting)"/>
+          
+          <!-- Gold Pearls -->
+          <g fill="#fff8e7">
+            <circle cx="80" cy="212" r="3"/><circle cx="96" cy="212" r="3"/><circle cx="112" cy="212" r="3"/>
+            <circle cx="128" cy="212" r="3"/><circle cx="144" cy="212" r="3"/><circle cx="160" cy="212" r="3"/>
+            <circle cx="176" cy="212" r="3"/><circle cx="192" cy="212" r="3"/><circle cx="208" cy="212" r="3"/>
+            <circle cx="224" cy="212" r="3"/><circle cx="240" cy="212" r="3"/>
+          </g>
+
+          <!-- Top Tier -->
+          <rect x="92" y="102" width="136" height="54" rx="12" fill="url(#pinkTier2)"/>
+          <path d="M92 112 Q92 102 104 102 L216 102 Q228 102 228 112 L228 121 Q220 132 212 121 Q204 112 196 123 Q188 134 180 122 Q172 111 164 124 Q156 135 148 122 Q140 111 132 123 Q124 133 116 121 Q108 112 100 122 Q94 128 92 120 Z" fill="url(#creamFrosting)"/>
+
+          <!-- Cake Nameplate -->
+          <text x="160" y="199" text-anchor="middle" fill="#6e1e3a" font-family="Playfair Display, serif" font-weight="700" font-size="13" letter-spacing="2.5">MY CANDY</text>
+
+          <!-- Candle "2" -->
+          <g transform="translate(122, 54)">
+            <text x="14" y="46" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="46" fill="#ffffff" stroke="#d4af37" stroke-width="2">2</text>
+            <line x1="14" y1="8" x2="14" y2="2" stroke="#b8860b" stroke-width="2" stroke-linecap="round"/>
+            <g class="flame" id="flame1">
+              <ellipse cx="14" cy="-9" rx="8" ry="13" fill="url(#flameGlow)"/>
+              <ellipse cx="14" cy="-7" rx="3.5" ry="6" fill="#ffffff"/>
+            </g>
+            <path id="smoke1" class="smoke" d="M14 -6 Q10 -18 16 -28 Q21 -38 13 -48" fill="none" stroke="#b09aa3" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Candle "0" -->
+          <g transform="translate(166, 54)">
+            <text x="16" y="46" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="46" fill="#ffffff" stroke="#d4af37" stroke-width="2">0</text>
+            <line x1="16" y1="8" x2="16" y2="2" stroke="#b8860b" stroke-width="2" stroke-linecap="round"/>
+            <g class="flame" id="flame2">
+              <ellipse cx="16" cy="-9" rx="8" ry="13" fill="url(#flameGlow)"/>
+              <ellipse cx="16" cy="-7" rx="3.5" ry="6" fill="#ffffff"/>
+            </g>
+            <path id="smoke2" class="smoke" d="M16 -6 Q21 -18 14 -28 Q9 -38 17 -48" fill="none" stroke="#b09aa3" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="space-y-3">
+        <button id="blowCandlesBtn" class="btn-candy px-6 py-3 rounded-full text-sm tracking-wide inline-flex items-center gap-2">
+          <span>🌬️ Close Your Eyes & Blow Out the Candles</span>
+        </button>
+        <p id="wishFeedback" class="font-serif italic text-lg text-roseDeep min-h-[1.5rem]">
+          Tap the candles to make your 20th birthday wish come true...
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. OUR TREASURED MEMORIES & PROMISES TIMELINE                       -->
+    <!-- =================================================================== -->
+    <section class="space-y-6">
+      <div class="text-center space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">Written in Our Hearts</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-plumText">Our Story & Forever Dreams</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Memory 1 -->
+        <div class="silk-card rounded-2xl p-6 space-y-2.5 hover:border-roseDeep/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">✨</span>
+            <span class="text-[11px] uppercase tracking-widest text-roseDeep font-semibold">Chapter I</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-plumText">The First Time I Saw You</h3>
+          <p class="text-xs sm:text-sm text-plumText/80 leading-relaxed">
+            That very first moment I laid eyes on you—you looked like a dream. From that second on, my heart knew it had found its home.
+          </p>
+        </div>
+
+        <!-- Memory 2 -->
+        <div class="silk-card rounded-2xl p-6 space-y-2.5 hover:border-roseDeep/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">🎆</span>
+            <span class="text-[11px] uppercase tracking-widest text-roseDeep font-semibold">Jan 1, 2025 · 00:00</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-plumText">The Sparkle of Love</h3>
+          <p class="text-xs sm:text-sm text-plumText/80 leading-relaxed">
+            New Year’s midnight—when the sparkle of love ignited between us and we became each other’s <span class="font-semibold text-roseDeep">“My Candy”</span> forever.
+          </p>
+        </div>
+
+        <!-- Memory 3 -->
+        <div class="silk-card rounded-2xl p-6 space-y-2.5 hover:border-roseDeep/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">💍</span>
+            <span class="text-[11px] uppercase tracking-widest text-roseDeep font-semibold">Family & Bond</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-plumText">The Necklace & The Ring</h3>
+          <p class="text-xs sm:text-sm text-plumText/80 leading-relaxed">
+            When you gave me my birthday gift—a necklace and a ring so precious that my own dad wears the ring today. You’re already part of my family, just as I love yours with all my heart.
+          </p>
+        </div>
+
+        <!-- Memory 4 -->
+        <div class="silk-card rounded-2xl p-6 space-y-2.5 hover:border-roseDeep/50 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">👶🏻</span>
+            <span class="text-[11px] uppercase tracking-widest text-roseDeep font-semibold">Our Tomorrow</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-plumText">Our Future & Baby Aramo</h3>
+          <p class="text-xs sm:text-sm text-plumText/80 leading-relaxed">
+            Caring for you, loving and honoring your family, and building our dream home together—where we’ll welcome our future beloved sons, starting with little <span class="font-semibold text-roseDeep">Baby Aramo</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PERSONAL LOVE LETTER IN WAX-SEALED ENVELOPE                      -->
+    <!-- =================================================================== -->
+    <section class="space-y-4">
+      <div class="text-center space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">From Your Baby</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-plumText">A Love Letter for Khadidja</h2>
+      </div>
+
+      <div id="envelopeContainer" class="envelope-wrapper silk-card rounded-3xl p-5 sm:p-8 transition-all duration-500">
+        <!-- Interactive Envelope Seal -->
+        <div id="envelopeTrigger" role="button" tabindex="0" aria-expanded="false"
+          class="relative bg-gradient-to-b from-[#ffe6ee] to-[#fad2e0] border border-roseSoft/60 rounded-2xl p-6 sm:p-8 text-center cursor-pointer select-none overflow-hidden group">
+          
+          <div class="envelope-flap absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-[#f4a9be]/60 to-transparent pointer-events-none"
+               style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+          <div class="relative z-10 flex flex-col items-center justify-center space-y-3 py-1">
+            <div class="wax-seal w-16 h-16 rounded-full bg-gradient-to-br from-[#e06d90] via-[#c95d7e] to-[#9e3356] border-2 border-white/80 flex items-center justify-center group-hover:scale-105">
+              <span class="font-serif italic text-white text-2xl font-bold">K♥A</span>
+            </div>
+            
+            <div id="envelopePrompt" class="space-y-1">
+              <p class="font-serif text-2xl font-semibold text-plumText">Tap the Seal to Open My Heart</p>
+              <p class="text-xs text-roseDeep tracking-wider uppercase font-medium">Written for your 20th birthday by Adam</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revealed Letter Sheet -->
+        <div class="letter-sheet">
+          <div class="bg-[#fffdf9] text-plumText rounded-2xl p-6 sm:p-10 shadow-inner space-y-5 relative border border-gold/40">
+            <div class="flex justify-between items-center border-b border-roseSoft/40 pb-3 text-xs uppercase tracking-[0.18em] text-roseDeep font-medium">
+              <span>December 9</span>
+              <span>My Candy Forever</span>
+            </div>
+
+            <p class="font-serif italic text-2xl sm:text-3xl text-roseDeep font-semibold">
+              My sweet Khadidja, my Candy,
+            </p>
+
+            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-plumText/90">
+              <p>
+                Happy 20th birthday, my love. Every time I hear your voice call me <span class="font-semibold text-roseDeep">“Baby”</span>, I’m reminded of how blessed I am to walk through life with you. Ever since <span class="font-semibold">January 1st, 2025 at midnight</span>—when the sparkle of love first exploded between us—you have been my brightest light, my peace, and my favorite person in this entire world.
+              </p>
+              <p>
+                I still remember the very first time I saw you, and I still cherish every single memory we’ve built since—especially when you gave me my birthday gift: that necklace and ring that meant so much to us that my own dad proudly wears the ring today. That says everything about who you are: you aren’t just the girl I love, you are woven into my heart and my family.
+              </p>
+              <p>
+                I want you to always know how deeply I care for you, how much I love and respect your family as my own, and how excited I am for everything ahead of us. As you step into your twenties today, I pray every dream in your heart comes true—and I can’t wait for all our tomorrows, building our life together and one day welcoming our future beloved sons, starting with our little <span class="font-semibold text-roseDeep">Baby Aramo</span>.
+              </p>
+            </div>
+
+            <div class="pt-4 border-t border-roseSoft/40 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-widest text-roseDeep">Forever your Baby & your Candy,</p>
+                <p class="font-serif italic text-2xl sm:text-3xl font-bold text-plumText mt-1">Adam ♥</p>
+              </div>
+              <span class="text-xs text-roseDeep/80 italic font-medium">01.01.2025 → Forever</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. 20 WISHES & REASONS DECK ("20 SPARKLES FOR YOUR 20TH")           -->
+    <!-- =================================================================== -->
+    <section class="silk-card rounded-3xl p-6 sm:p-10 space-y-6">
+      <div class="text-center space-y-1">
+        <span class="text-xs uppercase tracking-[0.2em] text-roseDeep font-semibold">20 Sparkles for Your 20th</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-plumText">Reasons I Adore You</h2>
+        <p class="text-xs text-plumText/70">Swipe or tap the card below to read all 20</p>
+      </div>
+
+      <!-- Interactive Swipeable Sparkle Card -->
+      <div id="wishCardBox" role="button" tabindex="0" aria-label="Next sparkle card"
+        class="relative bg-gradient-to-br from-white via-[#fff5f8] to-[#ffe4ec] border border-gold/40 rounded-2xl p-6 sm:p-8 min-h-[210px] flex flex-col justify-between text-center shadow-md cursor-pointer select-none active:scale-[0.99] transition-transform">
+        <div id="wishContent" class="space-y-4 my-auto">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-roseDeep font-semibold">
+            <span id="wishCounter">Sparkle 01 / 20</span>
+            <span id="wishCategory">01 · My Candy</span>
+          </div>
+          <p id="wishText" class="font-serif italic text-xl sm:text-2xl text-plumText leading-relaxed">
+            “Since January 1st, 2025 at midnight, calling you ‘My Candy’ has been my sweetest habit.”
+          </p>
+        </div>
+      </div>
+
+      <!-- Controls (48px Thumb-Friendly Touch Targets) -->
+      <div class="space-y-4">
+        <div class="w-full bg-petal h-2 rounded-full overflow-hidden">
+          <div id="wishProgress" class="bg-gradient-to-r from-roseDeep to-gold h-full transition-all duration-300" style="width: 5%;"></div>
+        </div>
+
+        <div class="grid grid-cols-3 items-center gap-2">
+          <button id="prevWishBtn" class="min-h-[48px] px-3 py-2.5 rounded-full text-xs sm:text-sm bg-white border border-roseSoft/60 text-plumText active:scale-95 hover:border-roseDeep transition">
+            ← Prev
+          </button>
+          <button id="randomWishBtn" class="min-h-[48px] px-3 py-2.5 rounded-full text-xs uppercase tracking-wider text-roseDeep font-semibold active:scale-95 hover:bg-roseDeep/10 transition">
+            ✨ Random
+          </button>
+          <button id="nextWishBtn" class="btn-candy min-h-[48px] px-3 py-2.5 rounded-full text-xs sm:text-sm">
+            Next →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pt-2 pb-10 space-y-2 text-plumText/70 text-xs">
+      <p class="font-serif italic text-lg text-roseDeep font-semibold">
+        “Happy 20th Birthday, My Candy. Forever yours, Baby.”
+      </p>
+      <p>Made with all my love for Khadidja · By Adam</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. ROMANTIC IMAGE FALLBACK (PURE HEART FRAME, ZERO TECHNICAL TEXT)
+    // =========================================================================
+    function handleImgFallback(imgEl, title) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffe4ec"/>
+              <stop offset="100%" stop-color="#f8bbd0"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#g)"/>
+          <circle cx="200" cy="210" r="58" fill="#ffffff" opacity="0.8"/>
+          <text x="200" y="226" text-anchor="middle" font-size="46">💖</text>
+          <text x="200" y="310" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="24" fill="#6e1e3a">${title}</text>
+          <text x="200" y="344" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#9e3356">My Candy Forever ♥</text>
+        </svg>
+      `;
+      imgEl.onerror = null;
+      imgEl.style.transform = 'none';
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // =========================================================================
+    // 2. FLOATING ROSE PETALS, HEARTS & GOLDEN SPARKLES CANVAS
+    // =========================================================================
+    (function initPetalCanvas() {
+      const canvas = document.getElementById('petalCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, items = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createItems() {
+        const count = Math.min(48, Math.floor((width * height) / 22000));
+        items = [];
+        const colors = ['#f48fb1', '#f8bbd0', '#e06d90', '#d4af37', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          items.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            size: Math.random() * 5 + 3,
+            vy: Math.random() * 0.65 + 0.25,
+            vx: (Math.random() - 0.5) * 0.4,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: Math.random() * 0.02 + 0.01,
+            type: i % 4 === 0 ? 'heart' : (i % 3 === 0 ? 'sparkle' : 'petal'),
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: Math.random() * 0.55 + 0.25
+          });
+        }
+      }
+
+      function drawHeart(x, y, s, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.3);
+        ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.8, s * 0.4, 0, s * 1.4);
+        ctx.bezierCurveTo(s * 1.8, s * 0.4, s, -s * 0.5, 0, s * 0.3);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of items) {
+          p.y += p.vy;
+          p.sway += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.sway) * 0.35;
+
+          if (p.y > height + 15) {
+            p.y = -15;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -15) p.x = width + 15;
+          if (p.x > width + 15) p.x = -15;
+
+          if (p.type === 'heart') {
+            drawHeart(p.x, p.y, p.size, p.color, p.alpha);
+          } else if (p.type === 'sparkle') {
+            ctx.save();
+            ctx.globalAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.sway * 2));
+            ctx.fillStyle = '#d4af37';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.sway);
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createItems();
+      });
+
+      resize();
+      createItems();
+      animate();
+    })();
+
+    // =========================================================================
+    // 3. CUTE FEMININE MUSIC-BOX & CHIME SOUND ENGINE (WEB AUDIO API)
+    // =========================================================================
+    function getAudioContext() {
+      if (!sharedAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume();
+      }
+      return sharedAudioCtx;
+    }
+
+    // Plays a delicate crystalline music-box chime on interactions
+    function playCuteChime(freq = 587.33, duration = 0.45) {
+      try {
+        const ctx = getAudioContext();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const harmonic = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const harmGain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        harmonic.type = 'triangle';
+        harmonic.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.075, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.6);
+
+        harmGain.gain.setValueAtTime(0.015, now);
+        harmGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        harmonic.connect(harmGain);
+        harmGain.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        harmonic.start(now);
+        osc.stop(now + duration * 1.7);
+        harmonic.stop(now + duration * 1.1);
+      } catch (err) {
+        // Silently ignore if browser blocks audio before first gesture
+      }
+    }
+
+    // Celebratory sparkling arpeggio chord
+    function playSparkleChord() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+      notes.forEach((freq, idx) => {
+        setTimeout(() => playCuteChime(freq, 0.7), idx * 85);
+      });
+    }
+
+    // Continuous Dreamy Music-Box Melody ("Happy Birthday" in sweet celesta tones)
+    (function initMusicBoxToggle() {
+      const btn = document.getElementById('musicToggle');
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+      let playing = false;
+      let timer = null;
+      let step = 0;
+
+      // Sweet high-register music box notes (C5 major / F5 major lullaby feel)
+      const song = [
+        { f: 523.25, d: 0.45 }, { f: 523.25, d: 0.45 }, { f: 587.33, d: 0.9 },
+        { f: 523.25, d: 0.9 },  { f: 698.46, d: 0.9 },  { f: 659.25, d: 1.5 },
+        { f: 523.25, d: 0.45 }, { f: 523.25, d: 0.45 }, { f: 587.33, d: 0.9 },
+        { f: 523.25, d: 0.9 },  { f: 783.99, d: 0.9 },  { f: 698.46, d: 1.5 },
+        { f: 523.25, d: 0.45 }, { f: 523.25, d: 0.45 }, { f: 1046.50, d: 0.9 },
+        { f: 880.00, d: 0.9 },  { f: 698.46, d: 0.9 },  { f: 659.25, d: 0.9 },
+        { f: 587.33, d: 1.5 },
+        { f: 932.33, d: 0.45 }, { f: 932.33, d: 0.45 }, { f: 880.00, d: 0.9 },
+        { f: 698.46, d: 0.9 },  { f: 783.99, d: 0.9 },  { f: 698.46, d: 1.8 }
+      ];
+
+      function loopMelody() {
+        if (!playing) return;
+        const note = song[step];
+        playCuteChime(note.f, note.d * 1.1);
+        step = (step + 1) % song.length;
+        timer = setTimeout(loopMelody, note.d * 600);
+      }
+
+      btn.addEventListener('click', () => {
+        if (!playing) {
+          getAudioContext();
+          playing = true;
+          icon.textContent = '🎶';
+          label.textContent = 'Playing...';
+          btn.classList.add('bg-roseDeep', 'text-white');
+          btn.classList.remove('bg-white/90', 'text-roseDeep');
+          loopMelody();
+        } else {
+          playing = false;
+          clearTimeout(timer);
+          icon.textContent = '🎵';
+          label.textContent = 'Music Box';
+          btn.classList.remove('bg-roseDeep', 'text-white');
+          btn.classList.add('bg-white/90', 'text-roseDeep');
+        }
+      });
+    })();
+
+    // =========================================================================
+    // 4. CONFETTI BURST (BLUSH PINK, ROSE GOLD & CHAMPAGNE)
+    // =========================================================================
+    function launchLoveConfetti() {
+      if (typeof confetti !== 'function') return;
+      const colors = ['#e06d90', '#f48fb1', '#d4af37', '#fff0f5', '#c95d7e'];
+      confetti({
+        particleCount: 70,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors
+      });
+      setTimeout(() => {
+        confetti({ particleCount: 40, angle: 60, spread: 55, origin: { x: 0.1, y: 0.65 }, colors });
+        confetti({ particleCount: 40, angle: 120, spread: 55, origin: { x: 0.9, y: 0.65 }, colors });
+      }, 250);
+    }
+
+    // =========================================================================
+    // 5. TIMERS: (A) BIRTHDAY MIDNIGHT COUNTDOWN & (B) SINCE JAN 1, 2025
+    // =========================================================================
+    (function initTimers() {
+      // (A) Birthday Midnight Countdown (December 9)
+      const hEl = document.getElementById('bdayHours');
+      const mEl = document.getElementById('bdayMinutes');
+      const sEl = document.getElementById('bdaySeconds');
+      const countdownState = document.getElementById('countdownState');
+      const celebrationBanner = document.getElementById('celebrationBanner');
+      const revealBtn = document.getElementById('revealSurpriseBtn');
+      const burstBtn = document.getElementById('sparkleBurstBtn');
+
+      let unlocked = false;
+
+      function unlockBirthday(withEffects = true) {
+        if (unlocked) return;
+        unlocked = true;
+        countdownState.classList.add('hidden');
+        celebrationBanner.classList.remove('hidden');
+        celebrationBanner.classList.add('pop-in');
+        if (withEffects) {
+          launchLoveConfetti();
+          playSparkleChord();
+        }
+      }
+
+      function updateBirthdayTimer() {
+        if (unlocked) return;
+        const now = new Date();
+        // If it is already December 9, unlock immediately
+        if (now.getMonth() === 11 && now.getDate() === 9) {
+          unlockBirthday(true);
+          return;
+        }
+        const year = now.getFullYear();
+        let target = new Date(year, 11, 9, 0, 0, 0, 0);
+        if (now > target) {
+          target = new Date(year + 1, 11, 9, 0, 0, 0, 0);
+        }
+        const diff = target - now;
+        if (diff <= 0) {
+          unlockBirthday(true);
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        hEl.textContent = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        mEl.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        sEl.textContent = String(totalSec % 60).padStart(2, '0');
+      }
+
+      revealBtn.addEventListener('click', () => unlockBirthday(true));
+      burstBtn.addEventListener('click', () => {
+        launchLoveConfetti();
+        playSparkleChord();
+      });
+
+      // (B) Live Counter Since January 1st, 2025 at 00:00:00 Midnight
+      const startDate = new Date(2025, 0, 1, 0, 0, 0, 0); // Jan 1, 2025 00:00:00
+      const lDays = document.getElementById('loveDays');
+      const lHours = document.getElementById('loveHours');
+      const lMins = document.getElementById('loveMinutes');
+      const lSecs = document.getElementById('loveSeconds');
+
+      function updateLoveCounter() {
+        const now = new Date();
+        const diff = Math.max(0, now - startDate);
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        lDays.textContent = String(days).padStart(3, '0');
+        lHours.textContent = String(hours).padStart(2, '0');
+        lMins.textContent = String(mins).padStart(2, '0');
+        lSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateBirthdayTimer();
+      updateLoveCounter();
+      setInterval(() => {
+        updateBirthdayTimer();
+        updateLoveCounter();
+      }, 1000);
+    })();
+
+    // =========================================================================
+    // 6. INTERACTIVE 20TH BIRTHDAY CAKE CANDLES
+    // =========================================================================
+    (function initCake() {
+      const btn = document.getElementById('blowCandlesBtn');
+      const svg = document.getElementById('birthdayCakeSvg');
+      const f1 = document.getElementById('flame1');
+      const f2 = document.getElementById('flame2');
+      const s1 = document.getElementById('smoke1');
+      const s2 = document.getElementById('smoke2');
+      const halo = document.getElementById('candleHalo');
+      const feedback = document.getElementById('wishFeedback');
+
+      let blownOut = false;
+
+      function toggleCandles() {
+        if (!blownOut) {
+          blownOut = true;
+          f1.classList.add('extinguished');
+          f2.classList.add('extinguished');
+
+          s1.classList.remove('active');
+          s2.classList.remove('active');
+          void s1.offsetWidth;
+          s1.classList.add('active');
+          s2.classList.add('active');
+
+          halo.style.opacity = '0';
+          document.body.classList.add('golden-celebration');
+          btn.innerHTML = '<span>🕯️ Relight the Candles</span>';
+          feedback.textContent = '✨ Wish sent to the heavens! Happy 20th Birthday, My Candy! ✨';
+          launchLoveConfetti();
+          playSparkleChord();
+        } else {
+          blownOut = false;
+          f1.classList.remove('extinguished');
+          f2.classList.remove('extinguished');
+          s1.classList.remove('active');
+          s2.classList.remove('active');
+          halo.style.opacity = '1';
+          document.body.classList.remove('golden-celebration');
+          btn.innerHTML = '<span>🌬️ Close Your Eyes & Blow Out the Candles</span>';
+          feedback.textContent = 'Tap the candles to make your 20th birthday wish come true...';
+          playCuteChime(523.25, 0.3);
+        }
+      }
+
+      btn.addEventListener('click', toggleCandles);
+      svg.addEventListener('click', toggleCandles);
+    })();
+
+    // =========================================================================
+    // 7. WAX-SEALED LOVE LETTER ENVELOPE
+    // =========================================================================
+    (function initEnvelope() {
+      const container = document.getElementById('envelopeContainer');
+      const trigger = document.getElementById('envelopeTrigger');
+      const prompt = document.getElementById('envelopePrompt');
+
+      function toggleEnvelope() {
+        const isOpen = container.classList.toggle('envelope-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          playSparkleChord();
+          prompt.innerHTML = `
+            <p class="font-serif italic text-xl font-semibold text-roseDeep">Opened with All My Love ♥</p>
+            <p class="text-[11px] text-plumText/60 uppercase tracking-widest">Tap above to fold letter</p>
+          `;
+        } else {
+          playCuteChime(440, 0.3);
+          prompt.innerHTML = `
+            <p class="font-serif text-2xl font-semibold text-plumText">Tap the Seal to Open My Heart</p>
+            <p class="text-xs text-roseDeep tracking-wider uppercase font-medium">Written for your 20th birthday by Adam</p>
+          `;
+        }
+      }
+
+      trigger.addEventListener('click', toggleEnvelope);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleEnvelope();
+        }
+      });
+    })();
+
+    // =========================================================================
+    // 8. 20 SPARKLES FOR YOUR 20TH YEAR (PERSONALIZED CARD DECK)
+    // =========================================================================
+    (function initSparkleDeck() {
+      const sparkles = [
+        { tag: "01 · My Candy", text: "Since January 1st, 2025 at midnight, calling you ‘My Candy’ has been my sweetest habit." },
+        { tag: "02 · When You Call Me Baby", text: "Nothing in the world melts my heart faster than hearing you call me ‘Baby’." },
+        { tag: "03 · First Sight", text: "I will never forget the very first time I saw you—you took my breath away instantly." },
+        { tag: "04 · The Necklace & Ring", text: "Your birthday gift to me means everything—my dad wears your ring on his finger with pride." },
+        { tag: "05 · Loving Your Family", text: "I love and respect your family just as much as I care for you—they raised an angel." },
+        { tag: "06 · Baby Aramo", text: "I dream of the day we hold our future beloved sons in our arms, starting with little Baby Aramo." },
+        { tag: "07 · Midnight Fireworks", text: "When 2025 began at midnight, the sparkle of love blew up between us and never faded." },
+        { tag: "08 · Your Pure Heart", text: "Your kindness, softness, and care make everyone around you feel deeply loved." },
+        { tag: "09 · Radiant Twenty", text: "May your 20th year bring you endless joy, peace, and every blessing your heart desires." },
+        { tag: "10 · Always Protected", text: "No matter what happens in life, your Baby will always stand beside you and protect your smile." },
+        { tag: "11 · Every Car Ride", text: "Even the simplest drive feels like a movie scene whenever you are sitting right next to me." },
+        { tag: "12 · Your Natural Beauty", text: "Whether dressed up or just being yourself, you are the most gorgeous girl in my eyes." },
+        { tag: "13 · Our Sweetest Nickname", text: "Two ‘My Candys’ belonging to each other—nobody has a bond as sweet as ours." },
+        { tag: "14 · Endless Support", text: "I will always be your biggest supporter, cheering for every dream you chase in your twenties." },
+        { tag: "15 · Gentle Mornings", text: "May every morning of your 20th year greet you with warmth, happiness, and love." },
+        { tag: "16 · Woven Together", text: "Seeing your ring on my dad’s hand reminds me that our lives and families are meant to be one." },
+        { tag: "17 · Your Laugh", text: "Your laugh is my favorite melody—even sweeter than any music box in the world." },
+        { tag: "18 · Fearless Future", text: "Step into twenty with confidence, my love, knowing you are cherished beyond measure." },
+        { tag: "19 · Forever & Always", text: "Every day since January 1st, 2025 has made me fall deeper in love with you, Khadidja." },
+        { tag: "20 · Happy 20th Birthday", text: "Happy 20th Birthday, My Candy! Here’s to our love, our future, and Baby Aramo. — Adam ♥" }
+      ];
+
+      let index = 0;
+      const cardBox = document.getElementById('wishCardBox');
+      const content = document.getElementById('wishContent');
+      const counter = document.getElementById('wishCounter');
+      const category = document.getElementById('wishCategory');
+      const text = document.getElementById('wishText');
+      const progress = document.getElementById('wishProgress');
+      const prevBtn = document.getElementById('prevWishBtn');
+      const nextBtn = document.getElementById('nextWishBtn');
+      const randBtn = document.getElementById('randomWishBtn');
+
+      if (!cardBox || !content || !counter || !category || !text || !progress) return;
+
+      const chimeScale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+
+      function renderSparkle(newIdx) {
+        index = (newIdx + sparkles.length) % sparkles.length;
+        const item = sparkles[index];
+
+        content.classList.remove('pop-in');
+        void content.offsetWidth;
+        content.classList.add('pop-in');
+
+        counter.textContent = `Sparkle ${String(index + 1).padStart(2, '0')} / 20`;
+        category.textContent = item.tag;
+        text.textContent = `“${item.text}”`;
+        progress.style.width = `${((index + 1) / sparkles.length) * 100}%`;
+
+        playCuteChime(chimeScale[index % chimeScale.length], 0.35);
+      }
+
+      // Swipe Left/Right Support for Android Touchscreens
+      let touchStartX = 0;
+      cardBox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      cardBox.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          e.preventDefault();
+          if (deltaX < 0) renderSparkle(index + 1);
+          else renderSparkle(index - 1);
+        }
+      });
+
+      cardBox.addEventListener('click', () => renderSparkle(index + 1));
+      nextBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSparkle(index + 1); });
+      prevBtn.addEventListener('click', (e) => { e.stopPropagation(); renderSparkle(index - 1); });
+      randBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let next = Math.floor(Math.random() * sparkles.length);
+        if (next === index) next = (next + 1) % sparkles.length;
+        renderSparkle(next);
+      });
+    })();
+  </script>
+</body>
+</html>
